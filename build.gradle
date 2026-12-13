@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'ru.sut.restorer'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+def log4jVersion = '2.25.4'
+
+dependencies {
+    implementation "org.apache.logging.log4j:log4j-api:${log4jVersion}"
+    implementation "org.apache.logging.log4j:log4j-core:${log4jVersion}"
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// чтобы меню работало при запуске через «gradlew run»
+run {
+    standardInput = System.in
+}
+
+application {
+    mainClass = 'ru.sut.restorer.Main'
+}
+
+test {
+    useJUnit()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.windowTitle = 'File Extension Restorer API'
+}
+
+// Сборка «толстого» jar-файла со всеми зависимостями: java -jar build/libs/file-extension-restorer-1.0.0.jar
+jar {
+    manifest {
+        attributes 'Main-Class': application.mainClass,
+                   'Implementation-Title': 'File Extension Restorer',
+                   'Implementation-Version': version
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
+}

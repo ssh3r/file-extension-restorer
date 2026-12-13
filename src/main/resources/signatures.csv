@@ -1,0 +1,72 @@
+# База сигнатур ("магических чисел") файлов.
+# Формат строки: расширения;описание;смещение;сигнатура в HEX
+# Расширения через запятую, первое - основное. ?? - любой байт.
+# Источники: G. Kessler "File Signatures Table", Wikipedia "List of file signatures".
+png;Portable Network Graphics;0;89 50 4E 47 0D 0A 1A 0A
+jpg,jpeg;JPEG image;0;FF D8 FF
+gif;GIF image (87a);0;47 49 46 38 37 61
+gif;GIF image (89a);0;47 49 46 38 39 61
+bmp;Windows Bitmap;0;42 4D
+tif,tiff;TIFF image (little-endian);0;49 49 2A 00
+tif,tiff;TIFF image (big-endian);0;4D 4D 00 2A
+cr2;Canon RAW image (CR2);0;49 49 2A 00 10 00 00 00 43 52
+ico;Windows Icon;0;00 00 01 00
+webp;WebP image;0;52 49 46 46 ?? ?? ?? ?? 57 45 42 50
+psd;Adobe Photoshop Document;0;38 42 50 53
+heic;HEIF/HEIC image;4;66 74 79 70 68 65 69 63
+djvu;DjVu document;0;41 54 26 54 46 4F 52 4D
+mp3;MP3 audio (ID3 tag);0;49 44 33
+mp3;MP3 audio (MPEG-1 Layer III);0;FF FB
+mp3;MP3 audio (MPEG-2 Layer III);0;FF F3
+mp3;MP3 audio (MPEG-2.5 Layer III);0;FF F2
+aac;AAC audio (ADTS, MPEG-4);0;FF F1
+aac;AAC audio (ADTS, MPEG-2);0;FF F9
+wav;WAVE audio;0;52 49 46 46 ?? ?? ?? ?? 57 41 56 45
+flac;Free Lossless Audio Codec;0;66 4C 61 43
+ogg;Ogg container;0;4F 67 67 53
+mid,midi;MIDI sequence;0;4D 54 68 64
+m4a;MPEG-4 audio;4;66 74 79 70 4D 34 41 20
+mp4;MPEG-4 video (ISO base media);4;66 74 79 70 69 73 6F 6D
+mp4;MPEG-4 video (MP42);4;66 74 79 70 6D 70 34 32
+mp4;MPEG-4 video (generic ftyp);4;66 74 79 70
+mov;QuickTime movie;4;66 74 79 70 71 74 20 20
+3gp;3GPP multimedia;4;66 74 79 70 33 67 70
+avi;Audio Video Interleave;0;52 49 46 46 ?? ?? ?? ?? 41 56 49 20
+mkv,webm;Matroska / WebM container;0;1A 45 DF A3
+flv;Flash Video;0;46 4C 56
+wmv,wma,asf;Windows Media (ASF);0;30 26 B2 75 8E 66 CF 11
+pdf;Portable Document Format;0;25 50 44 46
+doc,xls,ppt;MS Office 97-2003 (OLE2 Compound File);0;D0 CF 11 E0 A1 B1 1A E1
+rtf;Rich Text Format;0;7B 5C 72 74 66 31
+xml,xsd,xsl,xslt,fxml,plist,rss,kml,gpx;XML document;0;3C 3F 78 6D 6C 20
+ps;PostScript document;0;25 21 50 53
+zip;ZIP archive;0;50 4B 03 04
+zip;ZIP archive (empty);0;50 4B 05 06
+zip;ZIP archive (spanned);0;50 4B 07 08
+rar;RAR archive v1.5-4.x;0;52 61 72 21 1A 07 00
+rar;RAR archive v5;0;52 61 72 21 1A 07 01 00
+7z;7-Zip archive;0;37 7A BC AF 27 1C
+gz;GZIP compressed;0;1F 8B
+bz2;BZIP2 compressed;0;42 5A 68
+xz;XZ compressed;0;FD 37 7A 58 5A 00
+zst;Zstandard compressed;0;28 B5 2F FD
+tar;Tape archive (POSIX ustar);257;75 73 74 61 72
+cab;Microsoft Cabinet;0;4D 53 43 46
+deb;Debian package;0;21 3C 61 72 63 68 3E 0A
+rpm;RPM package;0;ED AB EE DB
+iso;ISO 9660 disc image;32769;43 44 30 30 31
+exe,dll;Windows PE executable (MZ);0;4D 5A
+elf;Executable and Linkable Format;0;7F 45 4C 46
+class;Java class file;0;CA FE BA BE
+dex;Android Dalvik executable;0;64 65 78 0A
+wasm;WebAssembly binary;0;00 61 73 6D
+lnk;Windows shortcut;0;4C 00 00 00 01 14 02 00
+ttf;TrueType font;0;00 01 00 00 00
+otf;OpenType font;0;4F 54 54 4F
+woff;Web Open Font Format;0;77 4F 46 46
+woff2;Web Open Font Format 2;0;77 4F 46 32
+sqlite;SQLite 3 database;0;53 51 4C 69 74 65 20 66 6F 72 6D 61 74 20 33 00
+pcap;Packet capture (libpcap);0;D4 C3 B2 A1
+pcap;Packet capture (libpcap, BE);0;A1 B2 C3 D4
+kdbx;KeePass 2 database;0;03 D9 A2 9A 67 FB 4B B5
+torrent;BitTorrent metainfo;0;64 38 3A 61 6E 6E 6F 75 6E 63 65
